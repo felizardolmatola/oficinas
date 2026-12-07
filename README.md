@@ -70,7 +70,7 @@ npm run build      # gera dist/autcar/browser
 ### Ligar ao Supabase (para login, registo e Google)
 
 1. Crie um projeto em [supabase.com](https://supabase.com) e execute o ficheiro `supabase/migrations/20261116000000_contas.sql` no *SQL Editor*.
-2. Em `src/environments/environment.ts`, preencha o `supabaseUrl` e a chave **publishable** (pública por desenho, a segurança vem das políticas RLS). **Nunca** use a chave `service_role`.
+2. Copie `.env.example` para `.env` e preencha `SUPABASE_URL` e `SUPABASE_ANON_KEY` (chave **publishable**, pública por desenho; a segurança vem das políticas RLS). O `npm start` e o `npm run build` geram o `src/environments/environment.ts` a partir do `.env` (na Vercel, defina as mesmas variáveis em *Settings → Environment Variables*). **Nunca** use a chave `service_role`.
 3. *Authentication → URL Configuration:* adicione `http://localhost:4200/**` aos *Redirect URLs*.
 4. *Google (opcional):* crie um *OAuth client ID* (tipo Web) no Google Cloud com o *redirect URI* `https://<ref-do-projeto>.supabase.co/auth/v1/callback` e cole o Client ID e o Client Secret em *Authentication → Providers → Google*.
 5. Para usar a recuperação de palavra-passe e a confirmação de email em produção, configure um SMTP próprio em *Authentication → SMTP Settings*.

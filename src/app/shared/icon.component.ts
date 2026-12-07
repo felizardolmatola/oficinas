@@ -17,6 +17,12 @@ const PATHS: Record<string, string> = {
   back: 'M15 18l-6-6 6-6',
   reports: 'M4 20V10 M10 20V4 M16 20v-7 M22 20H2',
   alert: 'M12 3l10 18H2z M12 10v5 M12 18h.01',
+  mail: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M3 7l9 6 9-6',
+  lock: 'M6 11h12v10H6z M8 11V7a4 4 0 0 1 8 0v4',
+  user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  garage: 'M3 21h18 M5 21V9l7-5 7 5v12 M9 21v-6h6v6',
+  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
+  check: 'M5 12l5 5 9-10',
 };
 
 @Component({

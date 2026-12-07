@@ -32,6 +32,27 @@
 
   .err { @apply mt-1 text-xs text-red-300; }
   .err-d { @apply mt-1 text-xs text-red-700; }
+
+  /* ---------- Ecrãs de entrada (login, criar conta, recuperar…) ---------- */
+  .auth .h1 { @apply text-[28px] font-extrabold leading-tight; }
+  .auth .lbl { @apply text-[13px] font-semibold text-ink; }
+  .auth .inp { @apply mt-1.5 min-h-[46px] rounded-lg border-[#C3CAD6] px-3.5 text-[15px] transition-colors; }
+  .auth .inp::placeholder { @apply text-[#8A93A5]; }
+  .auth .inp:focus { border-color: #0B1F3A; box-shadow: 0 0 0 4px rgba(11, 31, 58, 0.12); }
+  .auth .inp.ng-invalid.ng-touched { border-color: #B91C1C; }
+  .auth .inp.ng-invalid.ng-touched:focus { box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.12); }
+  .auth .btn-dark, .auth .btn-outline { @apply min-h-[48px] rounded-lg text-[15px]; }
+  .auth .btn-dark { box-shadow: 0 1px 2px rgba(11, 31, 58, 0.25), 0 8px 18px -8px rgba(11, 31, 58, 0.55); }
+  .auth .btn-dark:focus-visible, .auth .btn-outline:focus-visible { outline: 3px solid #7FA6E0; outline-offset: 2px; }
+  .auth .btn-outline { @apply font-semibold; }
+  .auth .err-d { @apply mt-1.5 text-[13px]; }
+
+  /* campo com ícone à esquerda */
+  .fld { @apply relative mt-1.5 block; }
+  .auth .fld > .inp { @apply mt-0; }
+  .auth .fld.has-i > .inp { @apply pl-11; }
+  .fld-i { @apply pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7B8599] transition-colors; }
+  .fld:focus-within > .fld-i { @apply text-brand; }
 }
 
 @media print {

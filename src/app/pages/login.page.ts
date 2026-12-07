@@ -3,23 +3,27 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../core/auth.service';
 import { AuthLayoutComponent } from '../shared/auth-layout.component';
+import { IconComponent } from '../shared/icon.component';
 import { GoogleButtonComponent } from '../shared/google-button.component';
 import { PasswordFieldComponent } from '../shared/password-field.component';
 
 @Component({
   selector: 'app-login-page',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, AuthLayoutComponent, PasswordFieldComponent, GoogleButtonComponent],
+  imports: [ReactiveFormsModule, RouterLink, AuthLayoutComponent, PasswordFieldComponent, GoogleButtonComponent, IconComponent],
   template: `
     <app-auth-layout>
       <h1 class="h1">Entrar</h1>
-      <p class="mt-1 text-sm text-brand-muted">Aceda à gestão da sua oficina.</p>
+      <p class="mt-2 text-[15px] text-brand-muted">Aceda à gestão da sua oficina.</p>
 
       <form class="mt-8 flex flex-col gap-5" [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <div>
           <label class="lbl">
             Email
-            <input class="inp" type="email" formControlName="email" autocomplete="username" />
+            <span class="fld has-i">
+              <app-icon class="fld-i" name="mail" [size]="18" />
+              <input class="inp" type="email" formControlName="email" autocomplete="username" placeholder="nome@oficina.co.mz" />
+            </span>
           </label>
           @if (form.controls.email.touched && form.controls.email.invalid) {
             <p class="err-d">Indique um email válido.</p>
@@ -31,17 +35,22 @@ import { PasswordFieldComponent } from '../shared/password-field.component';
             <p class="err-d">Indique a palavra-passe.</p>
           }
         </div>
-        <div class="flex items-center justify-between text-[13px]">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 text-[13px]">
           <label class="flex min-h-11 items-center gap-2">
             <input type="checkbox" class="h-[18px] w-[18px] accent-[#0B1F3A]" formControlName="remember" />
             Lembrar palavra-passe
           </label>
-          <a routerLink="/recuperar-palavra-passe" class="font-semibold text-brand underline">Esqueceu a palavra-passe?</a>
+          <a routerLink="/recuperar-palavra-passe" class="font-semibold text-brand hover:underline">Esqueceu a palavra-passe?</a>
         </div>
         @if (error()) {
-          <p class="err-d" role="alert">{{ error() }}</p>
+          <p class="err-d rounded-lg border border-red-200 bg-red-50 px-3 py-2" role="alert">{{ error() }}</p>
         }
-        <button type="submit" class="btn-dark w-full" [disabled]="busy()">{{ busy() ? 'A entrar…' : 'Entrar' }}</button>
+        <button type="submit" class="btn-dark w-full" [disabled]="busy()">
+          @if (busy()) {
+            <svg class="animate-spin motion-reduce:animate-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" /></svg>
+          }
+          {{ busy() ? 'A entrar…' : 'Entrar' }}
+        </button>
       </form>
 
       <div class="my-6 flex items-center gap-3 text-xs text-brand-muted" aria-hidden="true">
@@ -49,8 +58,8 @@ import { PasswordFieldComponent } from '../shared/password-field.component';
       </div>
       <app-google-button [busy]="googleBusy()" (pressed)="google()" />
 
-      <p class="mt-6 text-center text-sm text-brand-muted">
-        Ainda não tem conta? <a routerLink="/criar-conta" class="font-semibold text-brand underline">Criar conta</a>
+      <p class="mt-8 text-center text-sm text-brand-muted">
+        Ainda não tem conta? <a routerLink="/criar-conta" class="font-semibold text-brand hover:underline">Criar conta</a>
       </p>
     </app-auth-layout>
   `,
